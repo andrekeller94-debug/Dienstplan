@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dienstplan">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Dienstplan Converter</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{
+  --bg:#f2f2f7;--card:#fff;--text:#000;--sub:#6c6c70;--line:rgba(60,60,67,.18);
+  --blue:#007aff;--red:#ff3b30;--green:#34c759;--fill:rgba(118,118,128,.12);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#000;--card:#1c1c1e;--text:#fff;--sub:#98989f;--line:rgba(84,84,88,.6);
+        --blue:#0a84ff;--red:#ff453a;--green:#30d158;--fill:rgba(118,118,128,.24)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(40px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+}
+input{-webkit-user-select:text;user-select:text}
+main{max-width:560px;margin:0 auto;padding:0 16px}
+h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:.37px;margin:28px 0 6px}
+.lead{margin:0;color:var(--sub);font-size:15px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:-.08px;color:var(--sub);font-weight:400;margin:28px 16px 7px}
+.card{background:var(--card);border-radius:12px;overflow:hidden}
+.footnote{font-size:13px;color:var(--sub);margin:7px 16px 0}
+
+/* Eingaben */
+input[type=text],input[type=time]{
+  -webkit-appearance:none;appearance:none;width:100%;height:44px;border:0;border-radius:10px;
+  background:var(--fill);color:var(--text);font:inherit;font-size:17px;padding:0 12px;outline:none;
+}
+input[type=time]{display:block;min-width:0;text-align:left}
+input::placeholder{color:var(--sub);opacity:.7}
+input:focus{box-shadow:0 0 0 2px var(--blue) inset}
+.row{padding:12px 16px}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* Schichten */
+.slot+.slot{border-top:.5px solid var(--line)}
+.slot summary{
+  list-style:none;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 16px;cursor:pointer;
+}
+.slot summary::-webkit-details-marker{display:none}
+.s-label{flex:1;font-weight:500}
+.s-sum{color:var(--sub);font-size:15px;font-variant-numeric:tabular-nums}
+.chev{width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);
+      transform:rotate(-45deg);transition:transform .2s;margin-left:2px;opacity:.6}
+.slot[open] .chev{transform:rotate(45deg)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 16px 16px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f span{font-size:12px;color:var(--sub);padding-left:2px}
+.f.wide{grid-column:1/-1}
+
+/* Buttons */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:14px;
+  background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer;padding:0 16px;
+  transition:opacity .15s,transform .1s;text-align:center;
+}
+.btn:active{opacity:.7;transform:scale(.985)}
+.btn.secondary{background:var(--fill);color:var(--blue)}
+.btn+.btn{margin-top:10px}
+#file{display:none}
+
+/* Status & Ergebnis */
+.note{margin:12px 0 0;padding:12px 14px;border-radius:12px;font-size:15px;background:var(--card)}
+.note.error{color:var(--red)}
+.note.info{color:var(--sub)}
+.hidden{display:none!important}
+.res-head{padding:14px 16px;border-bottom:.5px solid var(--line)}
+.res-head b{display:block;font-size:17px}
+.res-head small{color:var(--sub);font-size:14px}
+.ev{display:flex;gap:12px;align-items:baseline;padding:10px 16px;font-size:16px}
+.ev+.ev{border-top:.5px solid var(--line)}
+.ev .d{width:86px;flex:none;color:var(--sub);font-variant-numeric:tabular-nums}
+.ev .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev .h{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#list{max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.actions{margin-top:14px}
+.tip{font-size:13px;color:var(--sub);margin:12px 16px 0;line-height:1.4}
+.badge-off{display:inline-block;font-size:12px;color:var(--sub);margin-top:14px;text-align:center;width:100%}
+</style>
+</head>
+<body>
+<main>
+  <h1>Dienstplan</h1>
+  <p class="lead">Excel-Dienstplan → Apple Kalender (.ics)</p>
+
+  <h2>1 · Dein Kürzel</h2>
+  <div class="card"><div class="row">
+    <input id="name" type="text" placeholder="zNummer / Kürzel" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
+  </div></div>
+  <p class="footnote">Wird im Dienstplan gesucht. Alle Eingaben bleiben auf deinem iPhone gespeichert.</p>
+
+  <h2>2 · Tagschichten</h2>
+  <div class="card" id="tagSlots"></div>
+
+  <h2>Nachtschichten (Ende am Folgetag)</h2>
+  <div class="card" id="nachtSlots"></div>
+
+  <h2>Zusatz (z. B. DU3, RT)</h2>
+  <div class="card" id="zusSlots"></div>
+  <p class="footnote">Ohne Start-/Endzeit wird ein ganztägiger Termin angelegt.</p>
+
+  <h2>3 · Dienstplan laden</h2>
+  <label class="btn" for="file">Excel-Datei auswählen</label>
+  <input id="file" type="file" accept=".xlsx,.xlsm,.xltx,.xltm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+  <div id="status" class="note info hidden"></div>
+
+  <section id="result" class="hidden">
+    <h2>Ergebnis</h2>
+    <div class="card">
+      <div class="res-head"><b id="found"></b><small id="count"></small></div>
+      <div id="list"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnShare" type="button">Teilen / Sichern (.ics)</button>
+      <button class="btn secondary" id="btnOpen" type="button">Direkt im Kalender öffnen</button>
+    </div>
+    <p class="tip">Tipp: In der Dateien-App die .ics-Datei antippen und „Alle hinzufügen“ wählen – danach den gewünschten Kalender bestätigen.</p>
+  </section>
+
+  <span class="badge-off">🔒 Läuft komplett offline – keine Daten verlassen dein Gerät.</span>
+</main>
+
+<script>
+'use strict';
+
+// <CORE>
+/* ---------- XLSX lesen (ohne Fremdbibliothek) ---------- */
+function unzip(buf){
+  const dv=new DataView(buf), u8=new Uint8Array(buf), dec=new TextDecoder();
+  let eocd=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  }
+  if(eocd<0) throw new Error('Das ist keine gültige Excel-Datei (.xlsx).');
+  const count=dv.getUint16(eocd+10,true);
+  let p=dv.getUint32(eocd+16,true);
+  const map=new Map();
+  for(let i=0;i<count;i++){
+    if(dv.getUint32(p,true)!==0x02014b50) break;
+    const method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true);
+    const nlen=dv.getUint16(p+28,true), elen=dv.getUint16(p+30,true), clen=dv.getUint16(p+32,true);
+    const off=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nlen));
+    const lnlen=dv.getUint16(off+26,true), lelen=dv.getUint16(off+28,true);
+    const start=off+30+lnlen+lelen;
+    map.set(name,{method,data:u8.subarray(start,start+csize)});
+    p+=46+nlen+elen+clen;
+  }
+  return map;
+}
+async function inflate(e){
+  if(e.method===0) return e.data;
+  if(typeof DecompressionStream==='undefined') throw new Error('Dieses iOS ist zu alt (benötigt iOS 16.4 oder neuer).');
+  const stream=new Blob([e.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+function unesc(s){
+  return s.replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16)))
+          .replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d))
+          .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+}
+function attrs(str){const o={};str.replace(/([\w:]+)="([^"]*)"/g,(_,k,v)=>{o[k]=v;return ''});return o;}
+function textOf(xml){
+  xml=xml.replace(/<rPh\b[\s\S]*?<\/rPh>/g,'');
+  let out='',m;const re=/<t\b[^>]*>([\s\S]*?)<\/t>/g;
+  while((m=re.exec(xml))) out+=unesc(m[1]);
+  return out;
+}
+function colIdx(letters){let n=0;for(const ch of letters)n=n*26+ch.charCodeAt(0)-64;return n;}
+function parseSheet(xml,sst){
+  const rows=new Map();let maxCol=0,m;
+  const re=/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+  while((m=re.exec(xml))){
+    if(m[2]==null) continue;
+    const a=attrs(m[1]);
+    const ref=/^([A-Z]+)(\d+)$/.exec(a.r||'');
+    if(!ref) continue;
+    const col=colIdx(ref[1]),row=+ref[2];
+    let v;
+    if(a.t==='inlineStr'){ v=textOf(m[2]); }
+    else{
+      const vm=/<v>([\s\S]*?)<\/v>/.exec(m[2]);
+      if(!vm) continue;
+      if(a.t==='s') v=sst[+vm[1]];
+      else if(a.t==='str'||a.t==='e') v=unesc(vm[1]);
+      else if(a.t==='b') v=vm[1]==='1';
+      else v=parseFloat(vm[1]);
+    }
+    if(v===undefined||v==='') continue;
+    if(!rows.has(row)) rows.set(row,new Map());
+    rows.get(row).set(col,v);
+    if(col>maxCol) maxCol=col;
+  }
+  return {rows,maxCol};
+}
+async function readXlsx(buf){
+  const files=unzip(buf), dec=new TextDecoder();
+  const get=async n=>{const e=files.get(n);return e?dec.decode(await inflate(e)):null;};
+  const wbXml=await get('xl/workbook.xml');
+  if(!wbXml) throw new Error('Das ist keine gültige Excel-Datei (.xlsx).');
+  const relsXml=(await get('xl/_rels/workbook.xml.rels'))||'';
+  const rels={};
+  (relsXml.match(/<Relationship\b[^>]*>/g)||[]).forEach(t=>{const a=attrs(t);rels[a.Id]=a.Target;});
+  const sheets=(wbXml.match(/<sheet\b[^>]*>/g)||[]).map(attrs);
+  if(!sheets.length) throw new Error('Die Datei enthält kein Tabellenblatt.');
+  const at=/<workbookView\b[^>]*\bactiveTab="(\d+)"/.exec(wbXml);
+  const sh=sheets[at?Math.min(+at[1],sheets.length-1):0];
+  let target=rels[sh['r:id']]||'worksheets/sheet1.xml';
+  target=target.startsWith('/')?target.slice(1):'xl/'+target.replace(/^\.\//,'');
+  const sstXml=await get('xl/sharedStrings.xml');
+  const sst=sstXml?(sstXml.match(/<si\b[^>]*>[\s\S]*?<\/si>|<si\s*\/>/g)||[]).map(textOf):[];
+  const sheetXml=await get(target);
+  if(!sheetXml) throw new Error('Tabellenblatt konnte nicht gelesen werden.');
+  return parseSheet(sheetXml,sst);
+}
+
+/* ---------- Dienstplan-Logik (1:1 aus dem Python-Skript) ---------- */
+function cell(sheet,r,c){const row=sheet.rows.get(r);return row?row.get(c):undefined;}
+function parseDate(v){
+  if(typeof v==='number'&&v>20000&&v<80000){
+    const dt=new Date(Math.floor(v-25569)*864e5);
+    return {y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate()};
+  }
+  if(typeof v==='string'){
+    let m=/^\s*(\d{1,2})\.(\d{1,2})\.(\d{2,4})/.exec(v);
+    if(m) return {y:m[3].length===2?2000+ +m[3]:+m[3],m:+m[2],d:+m[1]};
+    m=/^\s*(\d{4})-(\d{2})-(\d{2})/.exec(v);
+    if(m) return {y:+m[1],m:+m[2],d:+m[3]};
+  }
+  return null;
+}
+function addDays(dt,n){const x=new Date(Date.UTC(dt.y,dt.m-1,dt.d+n));return {y:x.getUTCFullYear(),m:x.getUTCMonth()+1,d:x.getUTCDate()};}
+function findUserRow(sheet,name){
+  let found=null;
+  for(const r of [...sheet.rows.keys()].sort((a,b)=>a-b)){
+    const row=sheet.rows.get(r);
+    for(const c of [...row.keys()].sort((a,b)=>a-b)){
+      const v=row.get(c);
+      if(typeof v==='string'&&v.includes(name)) found={row:r,col:c,text:v.trim()}; // wie im Original: letzter Treffer gewinnt
+    }
+  }
+  return found;
+}
+function matches(type,val,code){
+  if(type!=='sonder'&&code!==''&&!isNaN(Number(code))){
+    if(typeof val==='number') return val===Number(code);
+  }
+  return String(val).trim()===code;
+}
+function buildEvents(sheet,userRow,defs,slots){
+  const events=[];
+  for(const def of defs){
+    const s=slots[def.id];
+    const code=s&&String(s.code||'').trim();
+    if(!code) continue;
+    for(let c=1;c<=sheet.maxCol;c++){
+      const val=cell(sheet,userRow,c);
+      if(val===undefined) continue;
+      const below=cell(sheet,userRow+1,c);
+      if(typeof below==='string'&&below.trim()==='AB') continue; // "AB" = Abwesenheit -> überspringen
+      const date=parseDate(cell(sheet,3,c));
+      if(!date||!matches(def.type,val,code)) continue;
+      const start=s.start||'',end=s.end||'';
+      const timed=!!(start&&end);
+      const next=def.type==='nacht'||(timed&&end<=start);
+      events.push({title:(s.title||'').trim()||('Schicht '+code),date,start:timed?start:'',end:timed?end:'',
+                   endDate:next?addDays(date,1):date,allDay:!timed,code});
+    }
+  }
+  events.sort((a,b)=>(a.date.y-b.date.y)||(a.date.m-b.date.m)||(a.date.d-b.date.d)||a.start.localeCompare(b.start));
+  return events;
+}
+
+/* ---------- iCalendar (.ics) für Apple Kalender ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const dStr=d=>`${d.y}${p2(d.m)}${p2(d.d)}`;
+const tStr=t=>t.replace(':','')+'00';
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');}
+function fold(line){
+  const out=[];let rest=line;
+  while(rest.length>60){out.push(rest.slice(0,60));rest=' '+rest.slice(60);}
+  out.push(rest);return out;
+}
+function buildIcs(events,nowDate){
+  const n=nowDate||new Date();
+  const stamp=`${n.getUTCFullYear()}${p2(n.getUTCMonth()+1)}${p2(n.getUTCDate())}T${p2(n.getUTCHours())}${p2(n.getUTCMinutes())}${p2(n.getUTCSeconds())}Z`;
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dienstplan Converter//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  events.forEach((e,i)=>{
+    L.push('BEGIN:VEVENT',
+      `UID:${dStr(e.date)}-${i}-${icsEsc(e.code).replace(/\s/g,'')}-${stamp}@dienstplan.local`,
+      `DTSTAMP:${stamp}`);
+    if(e.allDay){
+      L.push(`DTSTART;VALUE=DATE:${dStr(e.date)}`,`DTEND;VALUE=DATE:${dStr(addDays(e.endDate,1))}`);
+    }else{
+      L.push(`DTSTART:${dStr(e.date)}T${tStr(e.start)}`,`DTEND:${dStr(e.endDate)}T${tStr(e.end)}`);
+    }
+    L.push(`SUMMARY:${icsEsc(e.title)}`,'TRANSP:OPAQUE','END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.flatMap(fold).join('\r\n')+'\r\n';
+}
+// </CORE>
+
+/* ---------- UI ---------- */
+const LS_KEY='dienstplan.settings.v1';
+const SLOT_DEFS=[
+  ...[1,2,3,4].map(i=>({id:'tag'+i,type:'tag',label:'Tagschicht '+i,box:'tagSlots'})),
+  ...[1,2,3,4].map(i=>({id:'nacht'+i,type:'nacht',label:'Nachtschicht '+i,box:'nachtSlots'})),
+  {id:'zus1',type:'sonder',label:'Zusatz 1',box:'zusSlots'},
+  {id:'zus2',type:'sonder',label:'Zusatz 2',box:'zusSlots'}
+];
+const $=s=>document.querySelector(s);
+let state=(()=>{try{const s=JSON.parse(localStorage.getItem(LS_KEY));if(s&&s.slots)return s;}catch(e){}return {name:'',slots:{}};})();
+const save=()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}};
+const slotState=id=>state.slots[id]||(state.slots[id]={code:'',title:'',start:'',end:''});
+
+let lastSheet=null,current=null,timer=null;
+
+function updSum(def){
+  const s=slotState(def.id),parts=[];
+  if(s.code) parts.push(s.code);
+  if(s.start&&s.end) parts.push(s.start+'–'+s.end);
+  $('#sum-'+def.id).textContent=parts.length?parts.join(' · '):'Nicht belegt';
+}
+function renderSlots(){
+  for(const def of SLOT_DEFS){
+    const s=slotState(def.id),sonder=def.type==='sonder';
+    const d=document.createElement('details');
+    d.className='slot';
+    d.open=!!s.code||def.id==='tag1'||def.id==='nacht1';
+    d.innerHTML=`<summary><span class="s-label">${def.label}</span><span class="s-sum" id="sum-${def.id}"></span><i class="chev"></i></summary>
+      <div class="fields">
+        <label class="f"><span>${sonder?'Kürzel im Plan':'Ziffer im Plan'}</span>
+          <input type="text" data-k="code" inputmode="${sonder?'text':'numeric'}" placeholder="${sonder?'z. B. DU3':'z. B. 1'}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></label>
+        <label class="f"><span>Kalender-Titel</span>
+          <input type="text" data-k="title" placeholder="z. B. Frühdienst" autocomplete="off"></label>
+        <label class="f"><span>Start</span><input type="time" data-k="start"></label>
+        <label class="f"><span>Ende</span><input type="time" data-k="end"></label>
+      </div>`;
+    d.querySelectorAll('input').forEach(inp=>{inp.value=s[inp.dataset.k]||'';});
+    d.addEventListener('input',ev=>{
+      const k=ev.target.dataset&&ev.target.dataset.k;
+      if(!k) return;
+      slotState(def.id)[k]=ev.target.value;
+      save();updSum(def);schedule();
+    });
+    $('#'+def.box).appendChild(d);
+    updSum(def);
+  }
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(()=>{if(lastSheet)run();},350);}
+
+function status(msg,kind){
+  const el=$('#status');
+  el.textContent=msg;el.className='note '+(kind||'info');
+}
+function hideResult(){$('#result').classList.add('hidden');current=null;}
+function fail(msg,focusEl){
+  hideResult();status(msg,'error');
+  if(focusEl){focusEl.classList.remove('shake');void focusEl.offsetWidth;focusEl.classList.add('shake');focusEl.focus();}
+}
+const fmtDay=d=>new Date(Date.UTC(d.y,d.m-1,d.d)).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',timeZone:'UTC'});
+
+function run(){
+  const name=state.name.trim();
+  if(!name) return fail('Bitte zuerst dein Kürzel bzw. deine zNummer eintragen.',$('#name'));
+  if(!SLOT_DEFS.some(d=>String(slotState(d.id).code||'').trim()))
+    return fail('Trage mindestens eine Schicht-Ziffer ein (z. B. Tagschicht 1).');
+  const found=findUserRow(lastSheet,name);
+  if(!found) return fail(`„${name}“ wurde im Dienstplan nicht gefunden.`);
+  const events=buildEvents(lastSheet,found.row,SLOT_DEFS,state.slots);
+  if(!events.length) return fail(`Für „${found.text}“ wurden mit diesen Ziffern keine Schichten gefunden.`);
+  const first=events[0].date;
+  current={
+    ics:buildIcs(events),
+    file:`kalenderdaten_${name.replace(/[^\w\-]+/g,'_')}_${p2(first.m)}${first.y}.ics`
+  };
+  $('#status').classList.add('hidden');
+  $('#found').textContent=found.text;
+  $('#count').textContent=`${events.length} Termin${events.length===1?'':'e'} gefunden`;
+  const list=$('#list');list.textContent='';
+  for(const e of events){
+    const row=document.createElement('div');row.className='ev';
+    const d=document.createElement('span');d.className='d';d.textContent=fmtDay(e.date);
+    const t=document.createElement('span');t.className='t';t.textContent=e.title;
+    const h=document.createElement('span');h.className='h';h.textContent=e.allDay?'ganztägig':`${e.start}–${e.end}`;
+    row.append(d,t,h);list.appendChild(row);
+  }
+  $('#result').classList.remove('hidden');
+}
+
+async function shareIcs(){
+  if(!current) return;
+  const file=new File([current.ics],current.file,{type:'text/calendar'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'Dienstplan'});return;}
+    catch(e){if(e&&e.name==='AbortError') return;}
+  }
+  const url=URL.createObjectURL(new Blob([current.ics],{type:'text/calendar'}));
+  const a=document.createElement('a');a.href=url;a.download=current.file;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function openIcs(){
+  if(!current) return;
+  const url=URL.createObjectURL(new Blob([current.ics],{type:'text/calendar'}));
+  window.open(url,'_blank');
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+$('#name').value=state.name||'';
+$('#name').addEventListener('input',e=>{state.name=e.target.value;save();schedule();});
+$('#name').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur();});
+renderSlots();
+
+$('#file').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f) return;
+  hideResult();status('Dienstplan wird gelesen …','info');
+  try{
+    lastSheet=await readXlsx(await f.arrayBuffer());
+    run();
+  }catch(err){
+    lastSheet=null;fail('Fehler beim Laden der Datei: '+(err&&err.message||err));
+  }
+  e.target.value='';
+});
+$('#btnShare').addEventListener('click',shareIcs);
+$('#btnOpen').addEventListener('click',openIcs);
+
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
